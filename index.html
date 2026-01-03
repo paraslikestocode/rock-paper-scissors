@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function playRound(humanChoice, computerChoice) {
+
+
+            console.log(`
+
+                    Your Choice: ${humanChoice} 
+
+                    Computer's Choice: ${computerChoice}
+                    
+            `);
+
+            if (humanChoice == "rock" & computerChoice == "scissors")
+            {
+                console.log("You Win");
+            } 
+
+            else if (humanChoice == "paper" & computerChoice == "rock" )
+            {
+                console.log("You Win");
+            }
+            
+            else if (humanChoice == "scissors" & computerChoice == "paper")
+            {
+                console.log("You Win");
+            }
+
+
+            else if (humanChoice == computerChoice)
+            {
+                console.log("Tied");
+            }
+
+            else
+            {
+                console.log("You Lose");
+            }
+
+}
+
+        function getComputerChoice(){
+            randomInt = Math.floor(Math.random() * 3);
+
+            if (randomInt == 0)
+            {
+                return "rock";
+            }
+            
+            else if (randomInt == 1)
+            {
+                return "paper";
+            }
+            
+            else return "scissors";
+        }
+
+        function getHumanChoice(){
+            userInput = prompt("Enter your choice: ").toLowerCase();
+            return userInput;
+        }
+
+
+const humanSelection = getHumanChoice();
+const computerSelection = getComputerChoice();
+
+playRound(humanSelection, computerSelection);
+
+        
+    </script>
+</body>
+</html>
+
