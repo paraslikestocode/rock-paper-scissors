@@ -6,6 +6,24 @@
     <title>Document</title>
 </head>
 <body>
+
+    <div class = "options">
+        <button id = "rock">Rock</button>
+        <button id = "paper">Paper</button>
+        <button id = "scissor">Scissor</button>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
     <script>
         function playRound(humanChoice, computerChoice) {
 
@@ -47,14 +65,14 @@
 }
 
         function getComputerChoice(){
-            randomInt = Math.floor(Math.random() * 3);
+            randomInt = Math.floor(Math.random()*3);
 
-            if (randomInt == 0)
+            if (randomInt = 1)
             {
                 return "rock";
             }
             
-            else if (randomInt == 1)
+            else if (randomInt = 2)
             {
                 return "paper";
             }
@@ -63,15 +81,18 @@
         }
 
         function getHumanChoice(){
-            userInput = prompt("Enter your choice: ").toLowerCase();
-            return userInput;
+            const rockbtn = document.getElementById("rock");
+            const paperbtn = document.getElementById("paper");
+            const scissorbtn = document.getElementById("scissor");
+
+            rockbtn.onclick = () => humanChoice = "rock"
+            paperbtn.onclick = () => humanChoice = "paper"
+            scissorbtn.onclick = () => humanChoice = "scissors"
+
         }
 
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
 
-playRound(humanSelection, computerSelection);
 
         
     </script>
