@@ -10,59 +10,65 @@
     <div class = "options">
         <button id = "rock">Rock</button>
         <button id = "paper">Paper</button>
-        <button id = "scissor">Scissor</button>
+        <button id = "scissors">Scissor</button>
+    </div>
+
+    
+    <div id="playerChoice">
+        Player Choice:  
+    </div>
+    
+    <div id="computerChoice">
+        Computer Choice: 
     </div>
 
 
-
-
-
-
-
-
-
-
+    <div id = "result">
+        Result: 
+    </div>
+    
 
 
     <script>
+
         function playRound(humanChoice, computerChoice) {
 
+                const playerchoice = document.getElementById("playerChoice");
+                const compchoice = document.getElementById("computerChoice");
+                const result = document.getElementById("result");
+                
+                playerchoice.append(` ${humanChoice}`);
+                compchoice.append(` ${computerChoice} `);
+                
+                if (humanChoice == "rock" & computerChoice == "scissors")
+                {
+                    result.append(" You Win");
+                } 
 
-            console.log(`
-
-                    Your Choice: ${humanChoice} 
-
-                    Computer's Choice: ${computerChoice}
-                    
-            `);
-
-            if (humanChoice == "rock" & computerChoice == "scissors")
-            {
-                console.log("You Win");
-            } 
-
-            else if (humanChoice == "paper" & computerChoice == "rock" )
-            {
-                console.log("You Win");
-            }
+                else if (humanChoice == "paper" & computerChoice == "rock" )
+                {
+                    result.append(" You Win");
+                }
             
-            else if (humanChoice == "scissors" & computerChoice == "paper")
-            {
-                console.log("You Win");
-            }
+                else if (humanChoice == "scissors" & computerChoice == "paper")
+                {
+                    result.append(" You Win");
+                }
 
 
-            else if (humanChoice == computerChoice)
-            {
-                console.log("Tied");
-            }
+                else if (humanChoice == computerChoice)
+                {
+                    result.append(" Tied");
+                }
 
-            else
-            {
-                console.log("You Lose");
-            }
-
-}
+                else
+                {
+                    result.append(" You Lose");
+                }
+            
+    
+                     
+        }
 
         function getComputerChoice(){
             randomInt = Math.floor(Math.random()*3);
@@ -80,22 +86,36 @@
             else return "scissors";
         }
 
-        function getHumanChoice(){
-            const rockbtn = document.getElementById("rock");
-            const paperbtn = document.getElementById("paper");
-            const scissorbtn = document.getElementById("scissor");
+            
+        
+        Computer_Choice = getComputerChoice();
+        const rockbtn = document.getElementById("rock");
+        const paperbtn = document.getElementById("paper");
+        const scissorsbtn = document.getElementById("scissors");
+        
+        let Human_Choice;
+        rockbtn.addEventListener("click", (e) => {
+            Human_Choice = e.target.id;
+            playRound(Human_Choice, Computer_Choice)
+        })
 
-            rockbtn.onclick = () => humanChoice = "rock"
-            paperbtn.onclick = () => humanChoice = "paper"
-            scissorbtn.onclick = () => humanChoice = "scissors"
+        paperbtn.addEventListener("click", (e) => {
+            Human_Choice = e.target.id;
+            playRound(Human_Choice, Computer_Choice)
+        })
 
-        }
-
-
+        scissorsbtn.addEventListener("click", (e) => {
+            Human_Choice = e.target.id;
+            playRound(Human_Choice, Computer_Choice)
+        })
+        
+        
+        
+        
+        
 
 
         
     </script>
 </body>
 </html>
-
